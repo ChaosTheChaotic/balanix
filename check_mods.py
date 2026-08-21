@@ -163,7 +163,7 @@ def main() -> None:
     # Get mod meta
     for f in os.listdir(mod_dir):
         path = os.path.join(mod_dir, f)
-        if not os.path.isdir(path):
+        if not os.path.isdir(path) or os.path.exists(os.path.join(path, ".lovelyignore")):
             continue
 
         mod_id, version = f, "0.0.0"
